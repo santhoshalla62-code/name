@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Greeting Popup (Enter name → Greet)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      text-align: center;
+      width: 320px;
+    }
+
+    input[type="text"]{
+      width: 100%;
+      padding: 10px;
+      margin: 12px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      background: #4CAF50;
+      color: #fff;
+    }
+    button:hover { opacity: 0.95; }
+
+    /* Modal / popup */
+    #overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.45);
+      z-index: 999;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 180ms ease, visibility 180ms;
+    }
+    #overlay.visible { visibility: visible; opacity: 1; }
+
+    .modal {
+      background: #fff;
+      padding: 22px;
+      border-radius: 10px;
+      min-width: 260px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .modal p { margin: 0 0 14px 0; font-size: 17px; }
+    .modal button { background: #0b6; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h3>Enter Your Name</h3>
+
+    <!-- A normal form but we'll prevent its default submit (no page reload) -->
+    <form id="nameForm">
+      <input id="nameInput" type="text" placeholder="Type your name here" autocomplete="off" />
+      <br />
+      <button type="submit">Greet Me</button>
+    </form>
+    <small style="color:#666">Type a name, then click "Greet Me" (or press Enter)</small>
+  </div>
+
+  <!-- Popup overlay (hidden until needed) -->
+  <div id="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <p id="modalText"></p>
+      <button id="closeBtn">OK</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('nameForm');
+    const input = document.getElementById('nameInput');
+    const overlay = document.getElementById('overlay');
+    const modalText = document.getElementById('modalText');
+    const closeBtn = document.getElementById('closeBtn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); // prevent page reload
+      const name = input.value.trim();
+      if (!name) {
+        // if empty, ask user to type first
+        alert('Please enter your name first.');
+        input.focus();
+        return;
+      }
+      // show popup with the exact entered name
+      modalText.textContent = `Hello, ${name}!  YOUR HUSBAND IS WAITING FOR YOU 💗 .`;
+      overlay.classList.add('visible');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      overlay.classList.remove('visible');
+    });
+
+    // close if user clicks outside the modal content
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('visible');
+    });
+
+    // optional: press Escape to close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') overlay.classList.remove('visible');
+    });
+  </script>
+</body>
+</html>
